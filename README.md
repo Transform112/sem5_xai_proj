@@ -10,6 +10,7 @@ Research code for **updating graph-based intrusion detectors under drift on NetF
 | [`code/`](code) | One notebook per completed/started stage |
 | [`results/`](results) | One CSV row set per full or pilot run |
 | [`notes.md`](notes.md) | Running research log, decisions, open issues, and superseding notes |
+| [`LEFTOVERS.md`](LEFTOVERS.md) | Deferred work, gated-off items, execution triggers, and dependencies |
 | [`AGENTS.md`](AGENTS.md) | Project working rules and reproducibility constraints |
 | [`requirements.txt`](requirements.txt) | Python environment for laptop and Kaggle runs |
 
