@@ -1,0 +1,2 @@
+timestamp,stage,dataset_id,k,k_list,seed,raw_rows,n,background_rows,p1_val_attacks,p2_attacks,model_dup_train_rows,model_dup_cum_rows,duplicate_rate,d_F1,d_F2,d_F6,d_temp,num_classes,unique_hosts,runtime_sec,peak_rss_mb,figures,exit_gate_passed
+2026-12-01T08:48:38+05:30,1,unsw_v3,5,"5,10",42,2365424,2350609,943782,3228,27234,887778,535243,0.006263147748564291,70,47,59,11,10,44,108.85,6001.2,12,True
