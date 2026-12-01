@@ -19,7 +19,7 @@ Raw datasets, virtual environments, model checkpoints, and large intermediate ar
 
 - **Stage 1 — data foundation:** complete for `unsw_v3`, K=5 and K=10. N=2,350,609 after exact deduplication; 943,782 benign background flows; attack-anchored periods; 12 figures; 13/13 exit gate; 38/38 artifact hashes verified.
 - **Stage 2 — graph suitability:** focused scale complete (G1/G2/G4, F2, N0, 5 seeds, 45 runs). Full six-graph grid was not run. Tabular XGBoost remained strongest; no GNN beat the causal T4 baseline, so the graph-gain claim is negative in this formulation.
-- **Stage 3 — actionable tasks and chains:** pilot started, not complete. Full chain audit found **zero attack-to-attack stepping stones** at τ=30/120/600 s on P1/P2, so `CHAIN_ABSENT` gate applies and G6/chain-subgraph experiments are skipped. A 5% 3-seed pilot covers T-Flow hop depth, windowed T-Host, and T-Subgraph-Ego; provisional freeze is T-Flow, L=2, single-level. The Stage 3 exit gate is 6/9; GNNExplainer, expandable-head, and zero-label chain checks remain.
+- **Stage 3 — actionable tasks and chains:** complete for `unsw_v3` at full P1/P2 with 5 seeds and all 8 exit-gate checks. The full chain audit finds **zero attack-to-attack stepping stones** at τ=30/120/600 s, so `CHAIN_ABSENT` applies and G6/chain-subgraph experiments are skipped. Frozen task: T-Flow, L=2, single-level flow deployment. T-Subgraph native collapsed to all-benign on full data; the flow-induced subgraph control is stronger. T-Host native beats the noisy-or flow-induced host control.
 
 ### Headline Stage 2 result
 
@@ -33,12 +33,13 @@ Full / unique-only P2 Macro-F1, 5 seeds:
 | E-GraphSAGE G4 windowed | 0.3684 | 0.3006 |
 | E-GraphSAGE G1 host | 0.2870 | 0.2441 |
 
-### Headline Stage 3 pilot result
+### Headline Stage 3 full result
 
-- Attack-to-attack stepping-stone edges: **0** at every tested τ.
-- T-Flow G2: L1 0.4175 / L2 0.3938 / L3 0.3482 full Macro-F1; P1 validation selected L2.
-- T-Host native 0.9833 vs flow-induced 0.7462.
-- T-Subgraph-Ego native campaign recall 0.8828 vs flow-induced 1.0000.
+- Attack-to-attack stepping-stone edges: **0** at every tested τ; chain gate `CHAIN_ABSENT`.
+- T-Flow G2 full Macro-F1: L1 0.4135, L2 0.4014, L3 0.3972. P1 validation selected L2, but L1 is stronger on P2.
+- T-Host native 0.9004 vs noisy-or flow-induced 0.3408 on 716 source-host/window units.
+- T-Subgraph-Ego native 0.4139 with campaign recall 0.0 (all-benign collapse); flow-induced subgraph 0.9530 with campaign recall 1.0.
+- Full 5-seed results: [`results/stage3_full.csv`](results/stage3_full.csv); freeze and exit gate in `artifacts/stage3/unsw_v3/` locally.
 
 ## Reproduce
 
@@ -55,7 +56,7 @@ Run the notebooks in order:
 2. [`code/stage2-graph-suitability.ipynb`](code/stage2-graph-suitability.ipynb)
 3. [`code/stage3-actionable-tasks.ipynb`](code/stage3-actionable-tasks.ipynb)
 
-Stage 1 expects `data/NF-UNSW-NB15-v3.csv` and writes `artifacts/stage1/unsw_v3/`. Stage 2 consumes those artifacts. Stage 3 also consumes the provisional Stage 2 recipe at `artifacts/stage2/unsw_v3/frozen_stage2_recipe.json`.
+Stage 1 expects `data/NF-UNSW-NB15-v3.csv` and writes `artifacts/stage1/unsw_v3/`. Stage 2 consumes those artifacts and writes `artifacts/stage2/unsw_v3/frozen_stage2_recipe.json`. Stage 3 consumes the P1/P2 artifacts and that Stage 2 recipe; the full run writes `artifacts/stage3/unsw_v3/`. Large artifacts are intentionally not committed.
 
 Kaggle kernels used for the large runs are recorded in the research log and linked below:
 
