@@ -1,0 +1,2 @@
+dataset,split,frac,macro_f1,binary_f1,val_macro,seed,epochs,runtime_sec,n_train,n_test,n_classes,n_features
+ton_iot_v3,iid,1.0,0.42397069176611335,0.8619744627841793,0.4237656651737531,42,30,254.10036063194275,550478,117960,10,165
