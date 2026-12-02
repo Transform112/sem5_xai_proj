@@ -21,6 +21,7 @@ Raw datasets, virtual environments, model checkpoints, and large intermediate ar
 - **Stage 1 — data foundation:** complete for `unsw_v3`, K=5 and K=10. N=2,350,609 after exact deduplication; 943,782 benign background flows; attack-anchored periods; 12 figures; 13/13 exit gate; 38/38 artifact hashes verified.
 - **Stage 2 — graph suitability:** focused scale complete (G1/G2/G4, F2, N0, 5 seeds, 45 runs). Full six-graph grid was not run. Tabular XGBoost remained strongest; no GNN beat the causal T4 baseline, so the graph-gain claim is negative in this formulation.
 - **Stage 3 — actionable tasks and chains:** complete for `unsw_v3` at full P1/P2 with 5 seeds and all 8 exit-gate checks. The full chain audit finds **zero attack-to-attack stepping stones** at τ=30/120/600 s, so `CHAIN_ABSENT` applies and G6/chain-subgraph experiments are skipped. Frozen task: T-Flow, L=2, single-level flow deployment. T-Subgraph native collapsed to all-benign on full data; the flow-induced subgraph control is stronger. T-Host native beats the noisy-or flow-induced host control.
+- **Stage 4 — protocol and calibration:** protocol core and the 30-trial Period-1 backbone search are complete. Best E-GraphSAGE P1 validation Macro-F1 is **0.4542**, below the guide’s 0.50 model-sanity gate; E-GAT 0.2911 and GINE 0.3494. The 10-seed noise floors are therefore not run and Stage 4 is **blocked**, not complete. This is a model-ceiling finding on the frozen G2/F2/N0 T-Flow setup.
 
 ### Headline Stage 2 result
 

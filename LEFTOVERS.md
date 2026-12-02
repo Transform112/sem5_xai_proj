@@ -28,3 +28,7 @@ Last updated: 2026-12-01.
 - L2 must report both `max` and `noisy-or`; current full result has only noisy-or.
 - L3 must use saved T-Flow embeddings/probabilities and a class-balanced or calibrated subgraph head; diagnose why the full 2-hop native head collapses.
 - Until L1 completes, RQ1 claims must say "focused G1/G2/G4, F2, N0" and must not imply the full six-graph grid.
+
+## Stage 4 calibration blocker
+
+The 30-trial Period-1 search is complete. Best E-GraphSAGE P1 val Macro-F1 is 0.4542, below the guide's 0.50 sanity gate; E-GAT 0.2911, GINE 0.3494. The 10-seed noise floors are not run. Resolution options: accept an exploratory sub-0.50 calibration, change the frozen primary task/graph, or run the deferred full RQ1 grid to look for a stronger graph.
